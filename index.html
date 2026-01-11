@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Insights Pro | Bi-Weekly Newsletter for Healthcare Professionals</title>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a5fb4;
+            --primary-dark: #1c71d8;
+            --secondary: #0c1e3e;
+            --accent: #26a269;
+            --light: #f8fafc;
+            --gray: #5e5c64;
+            --success: #2ec27e;
+            --medical-blue: #1c71d8;
+            --medical-green: #26a269;
+            --error: #e01b24;
+            --warning: #ff7800;
+            --section-light: #f0f6ff;
+            --section-alt: #e6f2ff;
+            --bg-gradient-start: #f0f9ff;
+            --bg-gradient-end: #e6f2ff;
+        }
+        
+        body {
+            color: var(--secondary);
+            line-height: 1.5;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--medical-blue);
+            font-size: 22px;
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .logo-text span {
+            color: var(--medical-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            min-height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+        
+        nav a:hover, nav a:focus {
+            color: var(--medical-blue);
+            background-color: rgba(28, 113, 216, 0.1);
+            outline: none;
+        }
+        
+        /* Stats Bar - FIXED */
+        .stats-bar {
+            background-color: #0c1e3e;
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            color: var(--medical-green);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--medical-green), #2ec27e);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(38, 162, 105, 0.3);
+        }
+        
+        h1 {
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            background: linear-gradient(135deg, #0c1e3e, #1c71d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .highlight {
+            color: var(--medical-blue);
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;
+        }
+        
+        /* Subscription Form */
+        .subscription-form {
+            background: linear-gradient(135deg, white, #f8fafc);
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(28, 113, 216, 0.1);
+        }
+        
+        .form-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+        
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        input[type="email"], select, input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        input[type="email"]:focus, select:focus, input[type="text"]:focus {
+            outline: 3px solid rgba(28, 113, 216, 0.3);
+            outline-offset: 1px;
+            border-color: var(--medical-blue);
+            box-shadow: 0 0 0 3px rgba(28, 113, 216, 0.2);
+        }
+        
+        .privacy-note {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+        
+        .privacy-note i {
+            color: var(--success);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .btn-subscribe {
+            background: linear-gradient(135deg, var(--medical-blue), var(--primary-dark));
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            min-height: 44px;
+            box-shadow: 0 4px 12px rgba(28, 113, 216, 0.3);
+        }
+        
+        .btn-subscribe:hover, .btn-subscribe:focus {
+            background: linear-gradient(135deg, var(--primary-dark), #1557a5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(28, 113, 216, 0.4);
+            outline: none;
+        }
+        
+        /* Frequency Options */
+        .frequency-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .frequency-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .frequency-options label:hover {
+            background-color: rgba(28, 113, 216, 0.1);
+            border-color: var(--medical-blue);
+        }
+        
+        .frequency-options input[type="radio"] {
+            accent-color: var(--medical-blue);
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 50px 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            margin: 10px 0;
+            border-radius: 15px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-green));
+            border-radius: 2px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .benefit-card {
+            background: linear-gradient(135deg, white, #f8fafc);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(28, 113, 216, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: rgba(28, 113, 216, 0.3);
+        }
+        
+        .benefit-icon {
+            background: linear-gradient(135deg, rgba(28, 113, 216, 0.1), rgba(38, 162, 105, 0.1));
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            aspect-ratio: 1/1;
+        }
+        
+        .benefit-icon i {
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .benefit-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .benefit-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        /* Newsletter Format Card - NEW POSITION in Benefits Section */
+        .newsletter-format-card {
+            background: linear-gradient(135deg, rgba(28, 113, 216, 0.05), rgba(38, 162, 105, 0.05));
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px dashed rgba(28, 113, 216, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .newsletter-format-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--medical-blue);
+            font-weight: 600;
+        }
+        
+        .newsletter-format-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.4;
+            font-style: italic;
+        }
+        
+        /* Preview Section - NOW IN TWO COLUMNS */
+        .preview {
+            padding: 50px 0;
+            background-color: rgba(248, 250, 252, 0.8);
+            backdrop-filter: blur(10px);
+            margin: 10px 0;
+            border-radius: 15px;
+        }
+        
+        .preview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        /* Left Column Styles */
+        .preview-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Right Column Styles */
+        .preview-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Issue Highlights - Now in RIGHT column */
+        .issue-highlights {
+            background: linear-gradient(135deg, white, #f8fafc);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--medical-green);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid rgba(38, 162, 105, 0.1);
+            height: 100%;
+        }
+        
+        .issue-highlights h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .issue-highlights ul {
+            color: var(--gray);
+            padding-left: 20px;
+            font-size: 15px;
+        }
+        
+        .issue-highlights li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        /* New: Subscriber Benefits Card - RIGHT column */
+        .subscriber-benefits {
+            background: linear-gradient(135deg, rgba(28, 113, 216, 0.05), rgba(38, 162, 105, 0.05));
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--medical-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid rgba(28, 113, 216, 0.1);
+            height: 100%;
+        }
+        
+        .subscriber-benefits h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .subscriber-benefits ul {
+            color: var(--gray);
+            padding-left: 20px;
+            font-size: 15px;
+        }
+        
+        .subscriber-benefits li {
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .benefit-icon-small {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, rgba(28, 113, 216, 0.1), rgba(38, 162, 105, 0.1));
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--medical-blue);
+            font-size: 12px;
+        }
+        
+        /* Medical Updates Container - LEFT column */
+        .medical-updates-container {
+            background: linear-gradient(135deg, white, #f8fafc);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--medical-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid rgba(28, 113, 216, 0.1);
+        }
+        
+        .medical-updates-container h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .medical-updates-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        /* Medical Data Display */
+        .medical-update-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9));
+            border-radius: 10px;
+            padding: 15px 18px;
+            border-left: 3px solid var(--medical-blue);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid rgba(28, 113, 216, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .medical-update-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .medical-update-card h5 {
+            color: var(--secondary);
+            margin-bottom: 6px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        
+        .medical-update-card p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        
+        .medical-update-card .source {
+            color: var(--medical-blue);
+            font-size: 12px;
+            font-style: italic;
+        }
+        
+        /* Preview Info - LEFT column */
+        .preview-info {
+            background: linear-gradient(135deg, white, #f8fafc);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(28, 113, 216, 0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .preview-info h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .preview-info p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .info-item i {
+            color: var(--medical-blue);
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 50px 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            margin: 10px 0;
+            border-radius: 15px;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, white, #f8fafc);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--medical-blue);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(28, 113, 216, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .author-info h4 {
+            color: var(--secondary);
+            font-size: 16px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 50px 0;
+            background-color: rgba(248, 250, 252, 0.8);
+            backdrop-filter: blur(10px);
+            margin: 10px 0;
+            border-radius: 15px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: linear-gradient(135deg, white, #f8fafc);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(28, 113, 216, 0.1);
+        }
+        
+        .faq-question {
+            padding: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--secondary);
+            min-height: 44px;
+            background-color: rgba(28, 113, 216, 0.03);
+            font-size: 15px;
+        }
+        
+        .faq-answer {
+            padding: 0 18px 18px;
+            color: var(--gray);
+            display: none;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .faq-item.active .faq-question {
+            color: var(--medical-blue);
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+            color: var(--medical-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), #1a2b4d);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 20px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-about {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .footer-links h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: white;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-green));
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            padding: 3px 0;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        
+        /* Toast Messages */
+        .toast {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+        
+        .toast-success {
+            background: linear-gradient(135deg, var(--success), #26a269);
+        }
+        
+        .toast-error {
+            background: linear-gradient(135deg, var(--error), #c91c1c);
+        }
+        
+        .toast-warning {
+            background: linear-gradient(135deg, var(--warning), #e56a00);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Form Validation Styles */
+        .error-message {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        input.error, select.error {
+            border-color: var(--error);
+            background-color: rgba(224, 27, 36, 0.05);
+        }
+        
+        input.success, select.success {
+            border-color: var(--success);
+        }
+        
+        /* Subscriber List Modal */
+        .subscriber-modal, .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, white, #f8fafc);
+            width: 90%;
+            max-width: 1100px;
+            max-height: 80vh;
+            border-radius: 15px;
+            padding: 25px;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 1px solid rgba(28, 113, 216, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(28, 113, 216, 0.1);
+        }
+        
+        .modal-title {
+            color: var(--secondary);
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            background-color: rgba(28, 113, 216, 0.1);
+        }
+        
+        .close-modal:hover {
+            background-color: rgba(28, 113, 216, 0.2);
+            color: var(--medical-blue);
+            transform: rotate(90deg);
+        }
+        
+        .subscriber-table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(28, 113, 216, 0.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .subscriber-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .subscriber-table th {
+            background: linear-gradient(135deg, var(--secondary), #1a2b4d);
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            font-size: 14px;
+        }
+        
+        .subscriber-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(28, 113, 216, 0.1);
+            color: var(--gray);
+            font-size: 13px;
+        }
+        
+        .subscriber-table tr:hover {
+            background-color: rgba(28, 113, 216, 0.05);
+        }
+        
+        .subscriber-table .medical-field {
+            font-weight: 500;
+            color: var(--medical-blue);
+        }
+        
+        .subscriber-table .frequency {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .subscriber-table .frequency.biweekly {
+            background: linear-gradient(135deg, rgba(28, 113, 216, 0.1), rgba(28, 113, 216, 0.2));
+            color: var(--medical-blue);
+        }
+        
+        .subscriber-table .frequency.monthly {
+            background: linear-gradient(135deg, rgba(38, 162, 105, 0.1), rgba(38, 162, 105, 0.2));
+            color: var(--medical-green);
+        }
+        
+        .subscriber-table .count-cell {
+            text-align: center;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .subscriber-count-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--medical-green), #2ec27e);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(38, 162, 105, 0.3);
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, var(--medical-blue), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(28, 113, 216, 0.3);
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(28, 113, 216, 0.4);
+        }
+        
+        /* Password Modal Styles */
+        .password-modal-content {
+            background: linear-gradient(135deg, white, #f8fafc);
+            width: 90%;
+            max-width: 380px;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 1px solid rgba(28, 113, 216, 0.2);
+        }
+        
+        .password-input-group {
+            margin-bottom: 15px;
+        }
+        
+        .password-input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+        
+        .password-input-group input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .password-input-group input[type="password"]:focus {
+            outline: 3px solid rgba(28, 113, 216, 0.3);
+            outline-offset: 1px;
+            border-color: var(--medical-blue);
+            box-shadow: 0 0 0 3px rgba(28, 113, 216, 0.2);
+        }
+        
+        .password-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .password-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .password-btn.primary {
+            background: linear-gradient(135deg, var(--medical-blue), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 10px rgba(28, 113, 216, 0.3);
+        }
+        
+        .password-btn.secondary {
+            background: linear-gradient(135deg, #f0f6ff, #e6f2ff);
+            color: var(--secondary);
+            border: 1px solid rgba(28, 113, 216, 0.2);
+        }
+        
+        .password-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(28, 113, 216, 0.4);
+        }
+        
+        .password-btn.primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #1557a5);
+        }
+        
+        .password-error {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+        
+        .password-error.show {
+            display: block;
+        }
+        
+        /* Password Management Section */
+        .password-management {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8fafc, #f0f6ff);
+            border-radius: 8px;
+            border-left: 3px solid var(--medical-green);
+            border: 1px solid rgba(38, 162, 105, 0.1);
+        }
+        
+        .password-management h4 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .change-password-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .change-password-form input[type="password"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            background-color: white;
+        }
+        
+        .change-password-btn {
+            background: linear-gradient(135deg, var(--medical-green), #2ec27e);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 13px;
+            box-shadow: 0 4px 10px rgba(38, 162, 105, 0.3);
+        }
+        
+        .change-password-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(38, 162, 105, 0.4);
+        }
+        
+        /* Password indicator */
+        .password-strength {
+            font-size: 11px;
+            margin-top: 4px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .password-strength.weak {
+            background: linear-gradient(135deg, rgba(224, 27, 36, 0.1), rgba(224, 27, 36, 0.2));
+            color: var(--error);
+        }
+        
+        .password-strength.medium {
+            background: linear-gradient(135deg, rgba(255, 120, 0, 0.1), rgba(255, 120, 0, 0.2));
+            color: var(--warning);
+        }
+        
+        .password-strength.strong {
+            background: linear-gradient(135deg, rgba(46, 194, 126, 0.1), rgba(46, 194, 126, 0.2));
+            color: var(--success);
+        }
+        
+        /* Enhanced Mobile Responsiveness */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 30px;
+            }
+            
+            .hero-description {
+                font-size: 16px;
+            }
+            
+            .subscription-form {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 12px 0;
+            }
+            
+            .stats-bar {
+                top: 140px;
+                padding: 8px 0;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0 10px;
+            }
+            
+            nav a {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .stats-container {
+                gap: 5px;
+                justify-content: space-around;
+            }
+            
+            .stat-item {
+                font-size: 13px;
+                gap: 5px;
+            }
+            
+            .stat-item i {
+                font-size: 12px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .preview-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .frequency-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+                margin-bottom: 25px;
+            }
+            
+            .benefit-card, .testimonial-card, .faq-item, .medical-update-card,
+            .issue-highlights, .subscriber-benefits, .medical-updates-container, .preview-info {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                max-height: 85vh;
+            }
+            
+            .modal-title {
+                font-size: 20px;
+            }
+            
+            .password-modal-content {
+                padding: 20px;
+                max-width: 90%;
+            }
+            
+            .change-password-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .change-password-form input[type="password"] {
+                min-width: 100%;
+            }
+            
+            .toast {
+                left: 15px;
+                right: 15px;
+                max-width: none;
+                top: 150px;
+            }
+            
+            .hero, .benefits, .preview, .testimonials, .faq {
+                padding: 35px 0;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 26px;
+            }
+            
+            .hero-description {
+                font-size: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefit-card, .testimonial-card, .faq-question,
+            .issue-highlights, .subscriber-benefits, .medical-updates-container, .preview-info {
+                padding: 18px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .stats-container .stat-item {
+                width: 100%;
+                justify-content: space-between;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                padding: 6px 0;
+            }
+            
+            .stats-container .stat-item:last-child {
+                border-bottom: none;
+            }
+            
+            .badge {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .footer-about, .footer-links {
+                min-width: 100%;
+            }
+            
+            .form-title {
+                font-size: 20px;
+            }
+            
+            .btn-subscribe {
+                padding: 14px;
+                font-size: 15px;
+            }
+            
+            .preview-content {
+                gap: 20px;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            input, select, button, .btn-subscribe, .faq-question, nav a {
+                font-size: 16px;
+                min-height: 44px;
+            }
+            
+            .btn-subscribe {
+                padding: 18px;
+            }
+            
+            .stats-bar {
+                top: 70px;
+            }
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --medical-blue: #0056b3;
+                --medical-green: #008000;
+                --secondary: #000000;
+            }
+            
+            body {
+                background-color: #ffffff;
+            }
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Compact spacing */
+        section {
+            margin: 8px 0;
+        }
+        
+        .hero {
+            margin-top: 0;
+        }
+        
+        footer {
+            margin-top: 15px;
+        }
+        
+        /* Auto-increment animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .stat-value.auto-increment {
+            animation: pulse 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon" aria-hidden="true">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="logo-text">Medical<span>Insights</span>Pro</div>
+                </div>
+                <nav role="navigation" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#preview">Preview</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#" id="viewSubscribersBtn">Subscribers</a></li>
+                        <li><a href="#" id="viewResourcesBtn">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Stats Bar - FIXED POSITION -->
+    <div class="stats-bar" role="region" aria-label="Newsletter Statistics">
+        <div class="container stats-container">
+            <div class="stat-item">
+                <i class="fas fa-users" aria-hidden="true"></i>
+                <span>Active Subscribers: <span class="stat-value" id="subscriberCount">8,500</span></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-chart-line" aria-hidden="true"></i>
+                <span>Open Rate: <span class="stat-value" id="openRate">73.5%</span></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-star" aria-hidden="true"></i>
+                <span>Reader Satisfaction: <span class="stat-value" id="satisfactionRate">92.8%</span></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <span>Countries: <span class="stat-value" id="countryCount">52</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" role="main">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge" role="note" aria-label="Publication frequency">
+                    <i class="fas fa-bell" aria-hidden="true"></i> Bi-Weekly Dispatch for Medical Professionals
+                </div>
+                <h1>Clinical Insights & Medical Advancements for <span class="highlight">Healthcare Practitioners</span></h1>
+                <p class="hero-description">
+                    Join <span id="heroSubscriberCount">8,500</span>+ physicians, specialists, and healthcare professionals who receive our curated medical insights, research updates, and clinical guidance every two weeks.
+                </p>
+                
+                <!-- Subscription Form -->
+                <div class="subscription-form" role="form" aria-labelledby="form-title">
+                    <h2 id="form-title" class="form-title">Join The Medical Insights Pro Community</h2>
+                    <form id="subscribeForm" novalidate>
+                        <div class="form-group">
+                            <label for="name" class="visually-hidden">Full Name</label>
+                            <input type="text" id="name" name="name" 
+                                   placeholder="Enter your full name"
+                                   aria-required="true"
+                                   aria-describedby="name-error">
+                            <div id="name-error" class="error-message" role="alert"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="visually-hidden">Professional Medical Email Address</label>
+                            <input type="email" id="email" name="email" 
+                                   placeholder="Enter your professional medical email address"
+                                   aria-required="true"
+                                   aria-describedby="email-help email-error">
+                            <div id="email-help" class="visually-hidden">
+                                Please use your professional medical email address for verification (e.g., name@hospital.org, name@clinic.com)
+                            </div>
+                            <div id="email-error" class="error-message" role="alert"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicalField" class="visually-hidden">Medical Field/Specialty</label>
+                            <select id="medicalField" name="medicalField" 
+                                    aria-required="true"
+                                    aria-describedby="field-error">
+                                <option value="" disabled selected>Select your medical field/specialty</option>
+                                <option value="Internal Medicine">Internal Medicine</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Surgery">Surgery</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Oncology">Oncology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Psychiatry">Psychiatry</option>
+                                <option value="Radiology">Radiology</option>
+                                <option value="Emergency Medicine">Emergency Medicine</option>
+                                <option value="Family Medicine">Family Medicine</option>
+                                <option value="Obstetrics & Gynecology">Obstetrics & Gynecology</option>
+                                <option value="Anesthesiology">Anesthesiology</option>
+                                <option value="Pathology">Pathology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Ophthalmology">Ophthalmology</option>
+                                <option value="Other">Other Medical Field</option>
+                            </select>
+                            <div id="field-error" class="error-message" role="alert"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="frequency">Preferred Delivery Frequency</label>
+                            <div class="frequency-options">
+                                <label>
+                                    <input type="radio" name="frequency" value="biweekly" checked>
+                                    <span>Bi-weekly</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="frequency" value="monthly">
+                                    <span>Monthly Digest</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="privacy-note">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <span>We respect your privacy and comply with HIPAA guidelines. No spam. Unsubscribe anytime with one click. View our <a href="#" style="color: var(--medical-blue);">privacy policy</a>.</span>
+                        </div>
+                        <button type="submit" class="btn-subscribe" id="subscribeButton">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Subscribe Now
+                        </button>
+                    </form>
+                    <p style="text-align: center; margin-top: 12px; color: var(--gray); font-size: 13px;">
+                        <i class="fas fa-user-md" aria-hidden="true"></i> <span id="formSubscriberCount">8,500</span>+ medical professionals already subscribed
+                    </p>
+                </div>
+                
+                <p style="color: var(--gray); text-align: center; font-size: 14px;">
+                    <i class="fas fa-calendar-alt" aria-hidden="true"></i> Next issue: April 15, 2025 • Advancements in Telemedicine & AI Diagnostics
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section - NOW WITH 8 ITEMS (4 top, 4 bottom) -->
+    <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+        <div class="container">
+            <h2 id="benefits-title" class="section-title">What You'll Receive Every Two Weeks</h2>
+            <div class="benefits-grid">
+                <!-- Row 1: 4 items -->
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-file-medical-alt" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Clinical Research Updates</h3>
+                    <p>Summaries of the latest peer-reviewed studies, clinical trials, and evidence-based guidelines across specialties.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-pills" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Pharmaceutical Advances</h3>
+                    <p>Updates on new drug approvals, treatment protocols, and medication safety information from regulatory agencies.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-laptop-medical" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Medical Technology</h3>
+                    <p>Reviews of emerging diagnostic tools, telemedicine platforms, EHR enhancements, and practice management solutions.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Patient-Doctor Relations</h3>
+                    <p>Evidence-based strategies for improving patient communication, building trust, and enhancing therapeutic relationships.</p>
+                </div>
+                
+                <!-- Row 2: 4 items (2 original + 2 new) -->
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-md" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Professional Practice Tips</h3>
+                    <p>Practical advice on practice management, work-life balance, continuing education, and professional development.</p>
+                </div>
+                
+                <!-- NEW ITEM: Public Health & Epidemiology -->
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-virus" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Public Health & Epidemiology</h3>
+                    <p>Timely alerts on disease outbreaks, vaccination campaigns, public health advisories, and epidemiological trends.</p>
+                </div>
+                
+                <!-- NEW ITEM: Medical Ethics & Legal -->
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-balance-scale" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="benefit-title">Medical Ethics & Legal</h3>
+                    <p>Guidance on ethical dilemmas, informed consent, patient rights, malpractice trends, and regulatory compliance.</p>
+                </div>
+                
+                <!-- Newsletter Format Card - NOW BALANCED AT POSITION 8 -->
+                <div class="newsletter-format-card">
+                    <h3>Professional Medical Newsletter Format</h3>
+                    <p>Designed for quick reading and reference</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Section - REORGANIZED TWO-COLUMN LAYOUT -->
+    <section class="preview" id="preview" aria-labelledby="preview-title">
+        <div class="container">
+            <h2 id="preview-title" class="section-title" style="text-align: left; margin-bottom: 25px;">A Look Inside Our Latest Issue</h2>
+            <div class="preview-content">
+                <!-- LEFT COLUMN -->
+                <div class="preview-left">
+                    <!-- Medical Updates - 3 ITEMS -->
+                    <div class="medical-updates-container">
+                        <h4>Recent Medical Updates:</h4>
+                        <div class="medical-updates-list">
+                            <div class="medical-update-card">
+                                <h5>Phase 3 Results for Novel Oncology Treatment</h5>
+                                <p>Preliminary results show promising efficacy with manageable side effects in metastatic cancer patients.</p>
+                                <p class="source">Source: NEJM • April 2, 2025</p>
+                            </div>
+                            <div class="medical-update-card">
+                                <h5>Updated Guidelines for Hypertension Management</h5>
+                                <p>New evidence supports updated approach to patient management with revised medication protocols.</p>
+                                <p class="source">Source: JAMA • April 1, 2025</p>
+                            </div>
+                            <div class="medical-update-card">
+                                <h5>FDA Approves AI-Powered Diagnostic Tool</h5>
+                                <p>New AI system shows 94% accuracy in early detection of neurological disorders from imaging scans.</p>
+                                <p class="source">Source: FDA Announcement • March 30, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Info -->
+                    <div class="preview-info">
+                        <h4>Newsletter Features & Benefits</h4>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Average read time:</strong> 12-15 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <span><strong>Delivery schedule:</strong> Every other Monday morning</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span><strong>Mobile optimized:</strong> Read on any device</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-download"></i>
+                            <span><strong>Downloadable:</strong> Save issues for offline reference</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-search"></i>
+                            <span><strong>Searchable archive:</strong> Access all past issues</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- RIGHT COLUMN -->
+                <div class="preview-right">
+                    <!-- Issue Highlights -->
+                    <div class="issue-highlights">
+                        <h4>Issue #52 Highlights:</h4>
+                        <ul>
+                            <li><strong>Review:</strong> New ACC/AHA Hypertension Guidelines 2025</li>
+                            <li><strong>Clinical Trial Results:</strong> Novel Diabetes Medication Shows 42% Reduction in Complications</li>
+                            <li><strong>Telemedicine:</strong> Best Practices for Remote Patient Monitoring</li>
+                            <li><strong>Case Study:</strong> Managing Complex Multi-Drug Resistant Infections</li>
+                            <li><strong>Medico-Legal Update:</strong> Recent Court Rulings Affecting Medical Practice</li>
+                            <li><strong>Clinical Pearls:</strong> Time-saving diagnostic tips from experienced practitioners</li>
+                            <li><strong>Technology Review:</strong> Latest EHR enhancements for workflow optimization</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Subscriber Benefits -->
+                    <div class="subscriber-benefits">
+                        <h4>Exclusive Subscriber Benefits:</h4>
+                        <ul>
+                            <li>
+                                <span class="benefit-icon-small"><i class="fas fa-chart-line"></i></span>
+                                <strong>Interactive Content:</strong> Access to supplementary materials, videos, and datasets
+                            </li>
+                            <li>
+                                <span class="benefit-icon-small"><i class="fas fa-users"></i></span>
+                                <strong>Community Access:</strong> Connect with other medical professionals in our secure forum
+                            </li>
+                            <li>
+                                <span class="benefit-icon-small"><i class="fas fa-tools"></i></span>
+                                <strong>Clinical Tools:</strong> Downloadable templates, checklists, and decision aids
+                            </li>
+                            <li>
+                                <span class="benefit-icon-small"><i class="fas fa-question-circle"></i></span>
+                                <strong>Expert Q&A:</strong> Submit questions to our panel of medical specialists
+                            </li>
+                            <li>
+                                <span class="benefit-icon-small"><i class="fas fa-briefcase-medical"></i></span>
+                                <strong>Practice Resources:</strong> Templates for patient education and consent forms
+                            </li>
+                            <li>
+                                <span class="benefit-icon-small"><i class="fas fa-calendar-alt"></i></span>
+                                <strong>Event Access:</strong> Invitations to exclusive webinars and virtual conferences
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="container">
+            <h2 id="testimonials-title" class="section-title">Trusted by Medical Professionals</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" id="testimonial-1">
+                    <p class="testimonial-text">"As a busy cardiologist, I don't have time to sift through dozens of journals. Medical Insights Pro delivers exactly what I need to stay current in my field efficiently. The recent issue on AI-assisted diagnostics was particularly valuable."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" aria-hidden="true">DR</div>
+                        <div class="author-info">
+                            <h4>Dr. Robert Chen</h4>
+                            <p>Cardiologist, Metro Heart Institute</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" id="testimonial-2">
+                    <p class="testimonial-text">"The clinical trial summaries alone are worth the subscription. I've changed treatment protocols based on information from this newsletter that I hadn't seen elsewhere. The patient-doctor relations section has improved my practice significantly."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" aria-hidden="true">DS</div>
+                        <div class="author-info">
+                            <h4>Dr. Sarah Mitchell</h4>
+                            <p>Oncologist, Cancer Care Center</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" id="testimonial-3">
+                    <p class="testimonial-text">"In family medicine, we need to stay current across multiple specialties. This newsletter helps me provide better care by keeping me informed on advancements outside my immediate focus. The professional practice tips are exceptionally practical."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" aria-hidden="true">DJ</div>
+                        <div class="author-info">
+                            <h4>Dr. James Wilson</h4>
+                            <p>Family Medicine Practitioner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+            <h2 id="faq-title" class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is this content peer-reviewed?
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Our newsletter summarizes and interprets peer-reviewed research, clinical guidelines, and regulatory updates. We cite all sources and provide links to original research when available. All content is reviewed by our medical advisory board.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you offer CME credits?
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Currently, we do not offer formal CME credits. However, we are working with accrediting organizations to potentially offer CME credits in future editions. Subscribers will be notified when this feature becomes available.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I suggest topics or contribute?
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! We actively encourage topic suggestions and guest contributions from medical professionals. Each newsletter includes a "Reply to this email" prompt for feedback and clinical insights. We feature reader contributions in our "Clinical Perspectives" section.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I unsubscribe if it's not for me?
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Every email includes a clear "Unsubscribe" link at the bottom. One click and you're removed immediately, no questions asked. We also provide options to modify your subscription preferences without unsubscribing completely.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Password Protection Modal -->
+    <div id="passwordModal" class="password-modal" role="dialog" aria-labelledby="passwordModalTitle" aria-modal="true">
+        <div class="password-modal-content">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <h3 id="passwordModalTitle" class="modal-title">Secure Access Required</h3>
+            </div>
+            <p style="color: var(--gray); margin-bottom: 15px; font-size: 14px;">Please enter the security password to access the subscriber database.</p>
+            
+            <div class="password-input-group">
+                <label for="accessPassword">Security Password</label>
+                <input type="password" id="accessPassword" 
+                       placeholder="Enter security password"
+                       aria-required="true"
+                       aria-describedby="password-error">
+                <div id="password-error" class="password-error" role="alert"></div>
+            </div>
+            
+            <div class="password-actions">
+                <button id="cancelPasswordBtn" class="password-btn secondary">Cancel</button>
+                <button id="submitPasswordBtn" class="password-btn primary">Access Database</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscriber List Modal -->
+    <div id="subscriberModal" class="subscriber-modal" role="dialog" aria-labelledby="subscriberModalTitle" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="subscriberModalTitle" class="modal-title">Subscriber Database <span class="subscriber-count-badge" id="modalSubscriberCount">8,500</span></h3>
+                <button id="closeSubscriberBtn" class="close-modal" aria-label="Close subscriber modal">&times;</button>
+            </div>
+            <p style="color: var(--gray); margin-bottom: 15px; font-size: 14px;">Active subscribers list with detailed tracking information.</p>
+            
+            <div class="subscriber-table-container">
+                <table class="subscriber-table" id="subscriberTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email Address</th>
+                            <th>Medical Field</th>
+                            <th>Frequency</th>
+                            <th>Open Count</th>
+                            <th>Click Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subscriberTableBody">
+                        <!-- Subscriber data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Password Management Section -->
+            <div class="password-management">
+                <h4>Change Security Password</h4>
+                <div class="change-password-form">
+                    <input type="password" id="newPassword" 
+                           placeholder="Enter new password"
+                           aria-describedby="password-strength">
+                    <button id="changePasswordBtn" class="change-password-btn">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </div>
+                <div id="password-strength" class="password-strength"></div>
+                <div id="password-change-error" class="password-error" role="alert"></div>
+                <div id="password-change-success" style="color: var(--success); font-size: 13px; margin-top: 6px; display: none;">
+                    <i class="fas fa-check-circle"></i> Password changed successfully
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; flex-wrap: wrap; gap: 10px;">
+                <div style="color: var(--gray); font-size: 13px;">
+                    <i class="fas fa-info-circle"></i> Updated in real-time • Last updated: <span id="lastUpdated">Just now</span>
+                </div>
+                <button id="exportSubscribersBtn" class="export-btn">
+                    <i class="fas fa-download"></i> Export as CSV
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Modal -->
+    <div id="resourcesModal" class="subscriber-modal" role="dialog" aria-labelledby="resourcesModalTitle" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="resourcesModalTitle" class="modal-title">Medical Resources & Tools</h3>
+                <button id="closeResourcesBtn" class="close-modal" aria-label="Close resources modal">&times;</button>
+            </div>
+            <p style="color: var(--gray); margin-bottom: 15px; font-size: 14px;">Downloadable resources and tools for medical professionals:</p>
+            
+            <div style="margin-bottom: 25px;">
+                <h4 style="color: var(--secondary); margin-bottom: 12px; font-size: 16px;">Free Resources:</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+                    <div style="background: linear-gradient(135deg, #f8fafc, #f0f6ff); padding: 15px; border-radius: 8px; border-left: 3px solid var(--medical-blue); border: 1px solid rgba(28, 113, 216, 0.1);">
+                        <h5 style="color: var(--secondary); margin-bottom: 6px; font-size: 15px;">Clinical Decision Guide</h5>
+                        <p style="color: var(--gray); font-size: 13px; margin-bottom: 8px; line-height: 1.3;">PDF guide for evidence-based clinical decisions</p>
+                        <button class="download-resource" data-resource="clinical-guide" style="background: linear-gradient(135deg, var(--medical-blue), var(--primary-dark)); color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.3s;">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #f8fafc, #f0f6ff); padding: 15px; border-radius: 8px; border-left: 3px solid var(--medical-green); border: 1px solid rgba(38, 162, 105, 0.1);">
+                        <h5 style="color: var(--secondary); margin-bottom: 6px; font-size: 15px;">Patient Communication Toolkit</h5>
+                        <p style="color: var(--gray); font-size: 13px; margin-bottom: 8px; line-height: 1.3;">Templates and scripts for effective patient communication</p>
+                        <button class="download-resource" data-resource="communication-toolkit" style="background: linear-gradient(135deg, var(--medical-green), #2ec27e); color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.3s;">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h4 style="color: var(--secondary); margin-bottom: 12px; font-size: 16px;">Subscription Statistics (Aggregated & Anonymized):</h4>
+                <div id="analyticsDisplay" style="background: linear-gradient(135deg, #f8fafc, #f0f6ff); padding: 18px; border-radius: 8px; border: 1px solid rgba(28, 113, 216, 0.1);">
+                    <p style="color: var(--gray); margin-bottom: 8px; font-size: 14px;">Our community consists of:</p>
+                    <ul style="color: var(--gray); padding-left: 18px; font-size: 13px;">
+                        <li><strong id="analyticsSubscribers">8,500+</strong> medical professionals worldwide</li>
+                        <li><strong id="analyticsCountries">52</strong> countries represented</li>
+                        <li><strong>Top specialties:</strong> Internal Medicine, Cardiology, Family Medicine</li>
+                        <li><strong>Satisfaction rate:</strong> 92.8% (based on recent survey)</li>
+                        <li><strong>Most read section:</strong> Clinical Research Updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="logo" style="margin-bottom: 15px;">
+                        <div class="logo-icon" aria-hidden="true">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="logo-text">Medical<span>Insights</span>Pro</div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-bottom: 15px; max-width: 400px; font-size: 14px; line-height: 1.4;">
+                        Delivering evidence-based medical insights to healthcare professionals worldwide since 2020. Our mission is to support clinical excellence through curated, actionable knowledge.
+                    </p>
+                    <p style="color: #94a3b8; font-size: 13px;">
+                        <i class="fas fa-envelope" aria-hidden="true"></i> contact@medicalinsightspro.com<br>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i> 123 Medical Center Drive, Boston, MA
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#preview">Preview</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#" id="privacyPolicyLink">Privacy Policy</a></li>
+                        <li><a href="#" id="termsLink">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>For Subscribers</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-newspaper" aria-hidden="true"></i> Medical News Aggregators</a></li>
+                        <li><a href="#"><i class="fas fa-tools" aria-hidden="true"></i> Clinical Decision Tools</a></li>
+                        <li><a href="#"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Professional Development</a></li>
+                        <li><a href="#"><i class="fas fa-file-medical" aria-hidden="true"></i> Practice Resources</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-check" aria-hidden="true"></i> CME Opportunities</a></li>
+                        <li><a href="#"><i class="fas fa-book-medical" aria-hidden="true"></i> Research Database Access</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Newsletter</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-archive" aria-hidden="true"></i> Past Issues Archive</a></li>
+                        <li><a href="#"><i class="fas fa-search" aria-hidden="true"></i> Search Articles</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Publication Schedule</a></li>
+                        <li><a href="#"><i class="fas fa-user-md" aria-hidden="true"></i> Contributor Guidelines</a></li>
+                        <li><a href="#"><i class="fas fa-comments" aria-hidden="true"></i> Feedback & Suggestions</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle" aria-hidden="true"></i> Subscription Help</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Medical Insights Pro. All rights reserved.</p>
+                <p style="margin-top: 5px; font-size: 12px;">Designed for medical professionals, by medical professionals. <a href="#" style="color: #cbd5e1;">Medical Disclaimer</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Complete JavaScript implementation
+        
+        // Initialize password
+        const defaultPassword = 'Medical2025!';
+        const passwordStorageKey = 'medicalNewsletterPassword';
+        
+        // Subscriber auto-increment system
+        const subscriberStorageKey = 'medicalSubscriberBaseCount';
+        const lastIncrementKey = 'medicalLastIncrementTime';
+        const AUTO_INCREMENT_HOURS = 3; // Increment every 3 hours
+        const BASE_SUBSCRIBERS = 8500; // Default starting count
+        
+        // Initialize password if not set
+        if (!localStorage.getItem(passwordStorageKey)) {
+            localStorage.setItem(passwordStorageKey, defaultPassword);
+        }
+        
+        // Initialize subscriber count system
+        function initializeSubscriberCount() {
+            let baseCount = parseInt(localStorage.getItem(subscriberStorageKey));
+            let lastIncrement = localStorage.getItem(lastIncrementKey);
+            
+            // First time setup or reset
+            if (isNaN(baseCount) || baseCount < BASE_SUBSCRIBERS) {
+                baseCount = BASE_SUBSCRIBERS;
+                localStorage.setItem(subscriberStorageKey, baseCount.toString());
+            }
+            
+            // Set initial last increment time if not set
+            if (!lastIncrement) {
+                localStorage.setItem(lastIncrementKey, Date.now().toString());
+                lastIncrement = Date.now().toString();
+            }
+            
+            // Calculate auto-increments based on time passed
+            const now = Date.now();
+            const lastIncrementTime = parseInt(lastIncrement);
+            const hoursPassed = (now - lastIncrementTime) / (1000 * 60 * 60);
+            
+            if (hoursPassed >= AUTO_INCREMENT_HOURS) {
+                const increments = Math.floor(hoursPassed / AUTO_INCREMENT_HOURS);
+                baseCount += increments;
+                localStorage.setItem(subscriberStorageKey, baseCount.toString());
+                localStorage.setItem(lastIncrementKey, now.toString());
+            }
+            
+            return baseCount;
+        }
+        
+        // Update all subscriber count displays
+        function updateSubscriberCounts(baseCount, additionalSubscribers = 0) {
+            const totalCount = baseCount + additionalSubscribers;
+            const formatter = new Intl.NumberFormat();
+            
+            // Update all subscriber count elements
+            const subscriberElements = [
+                'subscriberCount',
+                'heroSubscriberCount',
+                'formSubscriberCount',
+                'modalSubscriberCount',
+                'analyticsSubscribers'
+            ];
+            
+            subscriberElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = id === 'analyticsSubscribers' 
+                        ? formatter.format(totalCount) + '+'
+                        : formatter.format(totalCount);
+                    
+                    // Add animation class for visual feedback
+                    if (id === 'subscriberCount' || id === 'heroSubscriberCount') {
+                        element.classList.add('auto-increment');
+                        setTimeout(() => {
+                            element.classList.remove('auto-increment');
+                        }, 500);
+                    }
+                }
+            });
+            
+            return totalCount;
+        }
+        
+        // Verify password
+        function verifyPassword(inputPassword) {
+            const storedPassword = localStorage.getItem(passwordStorageKey);
+            return storedPassword === inputPassword;
+        }
+        
+        // Change password
+        function changePassword(newPassword) {
+            localStorage.setItem(passwordStorageKey, newPassword);
+            return true;
+        }
+        
+        // Show/hide functions
+        function showPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('accessPassword').focus();
+        }
+        
+        function hidePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('accessPassword').value = '';
+            document.getElementById('password-error').classList.remove('show');
+            document.getElementById('password-error').textContent = '';
+        }
+        
+        function showSubscriberModal() {
+            document.getElementById('subscriberModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            refreshSubscriberTable();
+            updateLastUpdated();
+        }
+        
+        function hideSubscriberModal() {
+            document.getElementById('subscriberModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showResourcesModal() {
+            document.getElementById('resourcesModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideResourcesModal() {
+            document.getElementById('resourcesModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Refresh subscriber table
+        function refreshSubscriberTable() {
+            const subscribers = JSON.parse(localStorage.getItem('medicalSubscribers') || '[]');
+            const tableBody = document.getElementById('subscriberTableBody');
+            
+            if (tableBody) {
+                if (subscribers.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 30px; color: var(--gray);">
+                                <i class="fas fa-users" style="font-size: 40px; margin-bottom: 10px; display: block; color: rgba(28, 113, 216, 0.3);"></i>
+                                No subscribers yet. New subscriptions will appear here.
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tableBody.innerHTML = subscribers.map(subscriber => {
+                        const frequencyClass = subscriber.frequency === 'biweekly' ? 'biweekly' : 'monthly';
+                        const frequencyText = subscriber.frequency === 'biweekly' ? 'Bi-weekly' : 'Monthly';
+                        
+                        return `
+                            <tr>
+                                <td>${subscriber.name || 'N/A'}</td>
+                                <td>${subscriber.email || 'N/A'}</td>
+                                <td class="medical-field">${subscriber.field || 'N/A'}</td>
+                                <td><span class="frequency ${frequencyClass}">${frequencyText}</span></td>
+                                <td class="count-cell">${subscriber.openCount || 0}</td>
+                                <td class="count-cell">${subscriber.clickCount || 0}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+        
+        // Update last updated time
+        function updateLastUpdated() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const dateString = now.toLocaleDateString([], {month: 'short', day: 'numeric', year: 'numeric'});
+            document.getElementById('lastUpdated').textContent = `${dateString} at ${timeString}`;
+        }
+        
+        // Toast notification function
+        function showToast(message, type = 'success', duration = 3000) {
+            // Create toast container if it doesn't exist
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.style.position = 'fixed';
+                toastContainer.style.top = '120px';
+                toastContainer.style.right = '20px';
+                toastContainer.style.zIndex = '10000';
+                document.body.appendChild(toastContainer);
+            }
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            
+            const icons = {
+                success: '<i class="fas fa-check-circle" aria-hidden="true"></i>',
+                error: '<i class="fas fa-exclamation-circle" aria-hidden="true"></i>',
+                warning: '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i>',
+                info: '<i class="fas fa-info-circle" aria-hidden="true"></i>'
+            };
+            
+            toast.innerHTML = `
+                ${icons[type] || icons.info}
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, duration);
+        }
+        
+        // Initialize with sample data
+        function initializeSampleData() {
+            if (!localStorage.getItem('medicalSubscribers')) {
+                const sampleSubscribers = [
+                    {
+                        name: 'Dr. Robert Chen',
+                        email: 'r.chen@metroheart.org',
+                        field: 'Cardiology',
+                        frequency: 'biweekly',
+                        openCount: 24,
+                        clickCount: 12,
+                        country: 'United States',
+                        date: 'March 15, 2025'
+                    },
+                    {
+                        name: 'Dr. Sarah Mitchell',
+                        email: 's.mitchell@cancercare.com',
+                        field: 'Oncology',
+                        frequency: 'monthly',
+                        openCount: 18,
+                        clickCount: 8,
+                        country: 'United Kingdom',
+                        date: 'March 10, 2025'
+                    },
+                    {
+                        name: 'Dr. James Wilson',
+                        email: 'j.wilson@familymed.ca',
+                        field: 'Family Medicine',
+                        frequency: 'biweekly',
+                        openCount: 32,
+                        clickCount: 15,
+                        country: 'Canada',
+                        date: 'March 5, 2025'
+                    },
+                    {
+                        name: 'Dr. Maria Rodriguez',
+                        email: 'm.rodriguez@neuroclinic.es',
+                        field: 'Neurology',
+                        frequency: 'biweekly',
+                        openCount: 28,
+                        clickCount: 14,
+                        country: 'Spain',
+                        date: 'March 3, 2025'
+                    },
+                    {
+                        name: 'Dr. Kenji Tanaka',
+                        email: 'k.tanaka@tokyohospital.jp',
+                        field: 'Surgery',
+                        frequency: 'monthly',
+                        openCount: 16,
+                        clickCount: 9,
+                        country: 'Japan',
+                        date: 'March 1, 2025'
+                    }
+                ];
+                localStorage.setItem('medicalSubscribers', JSON.stringify(sampleSubscribers));
+            }
+        }
+        
+        // Medical updates data
+        const medicalUpdates = [
+            {
+                title: "Phase 3 Results for Novel Oncology Treatment",
+                desc: "Preliminary results show promising efficacy with manageable side effects in metastatic cancer patients.",
+                source: "Source: NEJM • April 2, 2025"
+            },
+            {
+                title: "Updated Guidelines for Hypertension Management",
+                desc: "New evidence supports updated approach to patient management with revised medication protocols.",
+                source: "Source: JAMA • April 1, 2025"
+            },
+            {
+                title: "FDA Approves AI-Powered Diagnostic Tool",
+                desc: "New AI system shows 94% accuracy in early detection of neurological disorders from imaging scans.",
+                source: "Source: FDA Announcement • March 30, 2025"
+            },
+            {
+                title: "Breakthrough in Cancer Immunotherapy",
+                desc: "Clinical trial results show 65% response rate in previously treatment-resistant tumors.",
+                source: "Source: Nature Medicine • March 28, 2025"
+            },
+            {
+                title: "New Alzheimer's Treatment Shows Promise",
+                desc: "Phase 2 trials demonstrate significant slowing of cognitive decline in early-stage patients.",
+                source: "Source: Lancet Neurology • March 25, 2025"
+            },
+            {
+                title: "WHO Updates Global Health Guidelines",
+                desc: "New recommendations for managing post-pandemic healthcare delivery systems worldwide.",
+                source: "Source: World Health Organization • March 22, 2025"
+            }
+        ];
+        
+        // Update medical updates display
+        function updateMedicalUpdates() {
+            const updatesContainer = document.querySelector('.medical-updates-list');
+            if (!updatesContainer) return;
+            
+            // Get 3 random updates from the list
+            const shuffled = [...medicalUpdates].sort(() => 0.5 - Math.random());
+            const selectedUpdates = shuffled.slice(0, 3);
+            
+            updatesContainer.innerHTML = selectedUpdates.map(update => `
+                <div class="medical-update-card">
+                    <h5>${update.title}</h5>
+                    <p>${update.desc}</p>
+                    <p class="source">${update.source}</p>
+                </div>
+            `).join('');
+        }
+        
+        // Auto-increment subscriber count every 3 hours
+        function setupAutoIncrement() {
+            // Check for auto-increment every minute
+            setInterval(() => {
+                const now = Date.now();
+                const lastIncrement = parseInt(localStorage.getItem(lastIncrementKey) || '0');
+                const hoursPassed = (now - lastIncrement) / (1000 * 60 * 60);
+                
+                if (hoursPassed >= AUTO_INCREMENT_HOURS) {
+                    let baseCount = parseInt(localStorage.getItem(subscriberStorageKey) || BASE_SUBSCRIBERS.toString());
+                    baseCount += 1; // Increment by 1
+                    localStorage.setItem(subscriberStorageKey, baseCount.toString());
+                    localStorage.setItem(lastIncrementKey, now.toString());
+                    
+                    // Update display
+                    const subscribers = JSON.parse(localStorage.getItem('medicalSubscribers') || '[]');
+                    updateSubscriberCounts(baseCount, subscribers.length);
+                    
+                    // Log the auto-increment
+                    console.log(`Auto-incremented subscriber count to ${baseCount} at ${new Date().toLocaleTimeString()}`);
+                }
+            }, 60000); // Check every minute
+        }
+        
+        // Set up event listeners when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Medical Insights Pro - Application loaded');
+            
+            // Initialize data
+            initializeSampleData();
+            const baseCount = initializeSubscriberCount();
+            const subscribers = JSON.parse(localStorage.getItem('medicalSubscribers') || '[]');
+            updateSubscriberCounts(baseCount, subscribers.length);
+            
+            // Set up auto-increment system
+            setupAutoIncrement();
+            
+            // Update medical updates
+            updateMedicalUpdates();
+            
+            // Update medical updates periodically
+            setInterval(updateMedicalUpdates, 15000); // Update every 15 seconds
+            
+            // Set country count to 52
+            document.getElementById('countryCount').textContent = '52';
+            document.getElementById('analyticsCountries').textContent = '52';
+            
+            // Subscribers button
+            const viewSubscribersBtn = document.getElementById('viewSubscribersBtn');
+            if (viewSubscribersBtn) {
+                viewSubscribersBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showPasswordModal();
+                });
+            }
+            
+            // Resources button
+            const viewResourcesBtn = document.getElementById('viewResourcesBtn');
+            if (viewResourcesBtn) {
+                viewResourcesBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showResourcesModal();
+                });
+            }
+            
+            // Password modal buttons
+            const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+            if (cancelPasswordBtn) {
+                cancelPasswordBtn.addEventListener('click', hidePasswordModal);
+            }
+            
+            const submitPasswordBtn = document.getElementById('submitPasswordBtn');
+            if (submitPasswordBtn) {
+                submitPasswordBtn.addEventListener('click', function() {
+                    const passwordInput = document.getElementById('accessPassword');
+                    const enteredPassword = passwordInput.value;
+                    const errorElement = document.getElementById('password-error');
+                    
+                    if (!enteredPassword) {
+                        errorElement.textContent = 'Please enter the security password';
+                        errorElement.classList.add('show');
+                        return;
+                    }
+                    
+                    if (verifyPassword(enteredPassword)) {
+                        hidePasswordModal();
+                        showSubscriberModal();
+                    } else {
+                        errorElement.textContent = 'Incorrect password. Please try again.';
+                        errorElement.classList.add('show');
+                        passwordInput.focus();
+                        passwordInput.select();
+                    }
+                });
+            }
+            
+            // Password input enter key
+            const accessPassword = document.getElementById('accessPassword');
+            if (accessPassword) {
+                accessPassword.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        document.getElementById('submitPasswordBtn').click();
+                    }
+                });
+            }
+            
+            // Close modal buttons
+            const closeSubscriberBtn = document.getElementById('closeSubscriberBtn');
+            if (closeSubscriberBtn) {
+                closeSubscriberBtn.addEventListener('click', hideSubscriberModal);
+            }
+            
+            const closeResourcesBtn = document.getElementById('closeResourcesBtn');
+            if (closeResourcesBtn) {
+                closeResourcesBtn.addEventListener('click', hideResourcesModal);
+            }
+            
+            // Change password button
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            if (changePasswordBtn) {
+                changePasswordBtn.addEventListener('click', function() {
+                    const newPasswordInput = document.getElementById('newPassword');
+                    const newPassword = newPasswordInput.value;
+                    const errorElement = document.getElementById('password-change-error');
+                    const successElement = document.getElementById('password-change-success');
+                    
+                    if (!newPassword) {
+                        errorElement.textContent = 'Please enter a new password';
+                        errorElement.classList.add('show');
+                        successElement.style.display = 'none';
+                        return;
+                    }
+                    
+                    if (newPassword.length < 6) {
+                        errorElement.textContent = 'Password must be at least 6 characters';
+                        errorElement.classList.add('show');
+                        successElement.style.display = 'none';
+                        return;
+                    }
+                    
+                    if (changePassword(newPassword)) {
+                        errorElement.classList.remove('show');
+                        successElement.style.display = 'block';
+                        newPasswordInput.value = '';
+                        
+                        // Hide success message after 3 seconds
+                        setTimeout(() => {
+                            successElement.style.display = 'none';
+                        }, 3000);
+                    } else {
+                        errorElement.textContent = 'Failed to change password. Please try again.';
+                        errorElement.classList.add('show');
+                        successElement.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Password strength indicator
+            const newPassword = document.getElementById('newPassword');
+            if (newPassword) {
+                newPassword.addEventListener('input', function(e) {
+                    const password = e.target.value;
+                    const strengthElement = document.getElementById('password-strength');
+                    
+                    if (!password) {
+                        strengthElement.textContent = '';
+                        strengthElement.className = 'password-strength';
+                        return;
+                    }
+                    
+                    let strength = 'weak';
+                    let message = 'Weak password';
+                    
+                    if (password.length >= 8) {
+                        const hasUpperCase = /[A-Z]/.test(password);
+                        const hasLowerCase = /[a-z]/.test(password);
+                        const hasNumbers = /\d/.test(password);
+                        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+                        
+                        const criteriaCount = [hasUpperCase, hasLowerCase, hasNumbers, hasSpecialChar]
+                            .filter(Boolean).length;
+                        
+                        if (criteriaCount >= 3 && password.length >= 12) {
+                            strength = 'strong';
+                            message = 'Strong password';
+                        } else if (criteriaCount >= 2 && password.length >= 8) {
+                            strength = 'medium';
+                            message = 'Medium password';
+                        }
+                    }
+                    
+                    strengthElement.textContent = message;
+                    strengthElement.className = `password-strength ${strength}`;
+                });
+            }
+            
+            // Export subscribers button
+            const exportSubscribersBtn = document.getElementById('exportSubscribersBtn');
+            if (exportSubscribersBtn) {
+                exportSubscribersBtn.addEventListener('click', function() {
+                    const subscribers = JSON.parse(localStorage.getItem('medicalSubscribers') || '[]');
+                    const headers = ['Name', 'Email Address', 'Medical Field', 'Frequency', 'Open Count', 'Click Count', 'Country', 'Join Date'];
+                    
+                    const rows = subscribers.map(sub => [
+                        `"${sub.name || ''}"`,
+                        `"${sub.email || ''}"`,
+                        `"${sub.field || ''}"`,
+                        `"${sub.frequency || ''}"`,
+                        sub.openCount || 0,
+                        sub.clickCount || 0,
+                        `"${sub.country || 'Unknown'}"`,
+                        `"${sub.date || ''}"`
+                    ]);
+                    
+                    const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `medical_subscribers_${new Date().toISOString().split('T')[0]}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    
+                    showToast('Subscribers exported successfully!', 'success');
+                });
+            }
+            
+            // Resource download buttons
+            document.querySelectorAll('.download-resource').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const resource = this.getAttribute('data-resource');
+                    showToast(`Downloading ${resource.replace('-', ' ')}...`, 'info');
+                    
+                    // Simulate download delay
+                    setTimeout(() => {
+                        showToast('Download complete! Check your downloads folder.', 'success');
+                    }, 1500);
+                });
+            });
+            
+            // FAQ toggle
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const item = question.parentElement;
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.subscriber-modal, .password-modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        if (modal.id === 'passwordModal') {
+                            hidePasswordModal();
+                        } else if (modal.id === 'subscriberModal') {
+                            hideSubscriberModal();
+                        } else if (modal.id === 'resourcesModal') {
+                            hideResourcesModal();
+                        }
+                    }
+                });
+            });
+            
+            // Form submission
+            const subscribeForm = document.getElementById('subscribeForm');
+            if (subscribeForm) {
+                subscribeForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const medicalField = document.getElementById('medicalField').value;
+                    const frequency = document.querySelector('input[name="frequency"]:checked').value;
+                    
+                    // Basic validation
+                    let isValid = true;
+                    
+                    // Reset error states
+                    document.querySelectorAll('.error-message').forEach(el => {
+                        el.classList.remove('show');
+                    });
+                    document.querySelectorAll('input.error, select.error').forEach(el => {
+                        el.classList.remove('error');
+                    });
+                    
+                    if (!name) {
+                        document.getElementById('name-error').textContent = 'Please enter your name';
+                        document.getElementById('name-error').classList.add('show');
+                        document.getElementById('name').classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (!email) {
+                        document.getElementById('email-error').textContent = 'Please enter your email';
+                        document.getElementById('email-error').classList.add('show');
+                        document.getElementById('email').classList.add('error');
+                        isValid = false;
+                    } else if (!/\S+@\S+\.\S+/.test(email)) {
+                        document.getElementById('email-error').textContent = 'Please enter a valid email address';
+                        document.getElementById('email-error').classList.add('show');
+                        document.getElementById('email').classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (!medicalField) {
+                        document.getElementById('field-error').textContent = 'Please select your medical field';
+                        document.getElementById('field-error').classList.add('show');
+                        document.getElementById('medicalField').classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (!isValid) {
+                        showToast('Please fill in all required fields correctly', 'error');
+                        return;
+                    }
+                    
+                    // Show loading state
+                    const submitButton = document.getElementById('subscribeButton');
+                    const originalText = submitButton.innerHTML;
+                    submitButton.innerHTML = '<span class="spinner"></span> Processing...';
+                    submitButton.disabled = true;
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        // Add to subscribers
+                        const subscribers = JSON.parse(localStorage.getItem('medicalSubscribers') || '[]');
+                        const countries = ['United States', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'France', 'Japan', 'Brazil', 'India', 'South Africa'];
+                        const randomCountry = countries[Math.floor(Math.random() * countries.length)];
+                        
+                        const newSubscriber = {
+                            name: name,
+                            email: email,
+                            field: medicalField,
+                            frequency: frequency,
+                            openCount: Math.floor(Math.random() * 20) + 1,
+                            clickCount: Math.floor(Math.random() * 10),
+                            country: randomCountry,
+                            date: new Date().toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            })
+                        };
+                        
+                        subscribers.push(newSubscriber);
+                        localStorage.setItem('medicalSubscribers', JSON.stringify(subscribers));
+                        
+                        // Get current base count and update display
+                        const baseCount = parseInt(localStorage.getItem(subscriberStorageKey) || BASE_SUBSCRIBERS.toString());
+                        updateSubscriberCounts(baseCount, subscribers.length);
+                        
+                        // Show success
+                        submitButton.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                        submitButton.style.background = 'linear-gradient(135deg, var(--medical-green), #2ec27e)';
+                        
+                        setTimeout(() => {
+                            submitButton.innerHTML = originalText;
+                            submitButton.style.background = '';
+                            submitButton.disabled = false;
+                        }, 2000);
+                        
+                        // Show success message
+                        showToast(
+                            `Confirmation sent to ${email}. Welcome to Medical Insights Pro!`,
+                            'success',
+                            5000
+                        );
+                        
+                        // Reset form
+                        subscribeForm.reset();
+                        
+                    }, 1500);
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || href === '#!') return;
+                    
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Close modal with Escape
+                if (e.key === 'Escape') {
+                    const passwordModal = document.getElementById('passwordModal');
+                    const subscriberModal = document.getElementById('subscriberModal');
+                    const resourcesModal = document.getElementById('resourcesModal');
+                    
+                    if (passwordModal && passwordModal.style.display === 'flex') {
+                        hidePasswordModal();
+                    }
+                    if (subscriberModal && subscriberModal.style.display === 'flex') {
+                        hideSubscriberModal();
+                    }
+                    if (resourcesModal && resourcesModal.style.display === 'flex') {
+                        hideResourcesModal();
+                    }
+                }
+            });
+            
+            console.log('Application initialization complete');
+            console.log(`Subscriber auto-increment system active (every ${AUTO_INCREMENT_HOURS} hours)`);
+        });
+    </script>
+</body>
+</html>
